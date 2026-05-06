@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="eu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEKNO — Teknologia Denda</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <span class="loader-logo">TEKNO<span class="loader-dot">.</span></span>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Kargatzen...</p>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <div id="cursor-label"></div>
+
+  <!-- HEADER / NAV -->
+  <header id="header">
+    <div class="header-left">
+      <a href="#" class="logo" id="logo-link">TEKNO<span class="logo-dot">.</span></a>
+    </div>
+    <nav class="header-nav">
+      <a href="#produktuak" class="nav-link">Produktuak</a>
+      <a href="#kategoriak" class="nav-link">Kategoriak</a>
+      <a href="#eskaintzak" class="nav-link">Eskaintzak</a>
+    </nav>
+    <div class="header-right">
+      <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Tema aldatu">
+        <span class="theme-icon-sun">☀️</span>
+        <span class="theme-icon-moon">🌙</span>
+      </button>
+      <button class="icon-btn" id="search-btn" aria-label="Bilatu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="icon-btn" id="wishlist-btn" aria-label="Gogokoak">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="cart-count wishlist-count" id="wishlist-count">0</span>
+      </button>
+      <button class="icon-btn cart-btn" id="cart-btn" aria-label="Saskia">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="#produktuak" class="mobile-link">Produktuak</a>
+      <a href="#kategoriak" class="mobile-link">Kategoriak</a>
+      <a href="#eskaintzak" class="mobile-link">Eskaintzak</a>
+      <div class="mobile-theme-row">
+        <span>Tema</span>
+        <button class="theme-pill" id="mobile-theme-toggle">
+          <span class="pill-dark">🌙 Iluna</span>
+          <span class="pill-light">☀️ Argia</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="search-overlay">
+    <button class="search-close" id="search-close">✕</button>
+    <div class="search-content">
+      <p class="search-hint">Bilatu produktuak</p>
+      <input type="text" class="search-input" id="search-input" placeholder="iPhone, MacBook, Samsung..." autocomplete="off" />
+      <div class="search-tags">
+        <span class="search-tag" data-q="iPhone">iPhone</span>
+        <span class="search-tag" data-q="Samsung">Samsung</span>
+        <span class="search-tag" data-q="Audio">Audio</span>
+        <span class="search-tag" data-q="Joko">Jokoak</span>
+        <span class="search-tag" data-q="Ordenagailu">PC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Nire Saskia</h2>
+      <button class="cart-close" id="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p>Saskia hutsik dago</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-promo">
+        <input type="text" class="promo-input" id="promo-input" placeholder="Promozio kodea..." />
+        <button class="promo-btn" id="promo-btn">Aplikatu</button>
+      </div>
+      <div class="cart-total">
+        <span>Guztira</span>
+        <span id="cart-total-price">0,00 €</span>
+      </div>
+      <button class="btn-primary checkout-btn" id="checkout-btn">Erosketak Osatu →</button>
+      <p class="cart-note">🔒 Ordainketa segurua · Dohaineko bidalketa +99€</p>
+    </div>
+  </aside>
+
+  <!-- WISHLIST SIDEBAR -->
+  <div class="wishlist-overlay" id="wishlist-overlay"></div>
+  <aside class="wishlist-sidebar" id="wishlist-sidebar">
+    <div class="cart-header">
+      <h2>❤️ Gogokoak</h2>
+      <button class="wishlist-close" id="wishlist-close">✕</button>
+    </div>
+    <div class="wishlist-items" id="wishlist-items">
+      <div class="cart-empty">
+        <p style="font-size:2rem">🤍</p>
+        <p>Ez duzu gogokoa produkturik</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-particles" id="hero-particles"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>2025 Kolekzioa</span>
+        <span class="eyebrow-divider">·</span>
+        <span class="eyebrow-live">🔴 Zuzenean</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="line line-1">Etorkizuneko</span>
+        <span class="line line-2">Teknologia<em>.</em></span>
+      </h1>
+      <p class="hero-subtitle">Munduko marka onenak Euskal Herrian. Kalitate gorena, prezio zuzenak.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="stat-num" data-target="32">0</span><span class="stat-label">Produktu</span></div>
+        <div class="hero-stat-div"></div>
+        <div class="hero-stat"><span class="stat-num" data-target="11">0</span><span class="stat-label">Kategoria</span></div>
+        <div class="hero-stat-div"></div>
+        <div class="hero-stat"><span class="stat-num" data-target="4800">0</span><span class="stat-label">Iritziak</span></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#produktuak" class="btn-primary btn-hero">
+          <span>Produktuak Ikusi</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-blob"></div>
+      <div class="hero-rings">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+      <div class="hero-product-showcase">
+        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80" alt="Telefono adimenduna" class="hero-img" id="hero-img" />
+      </div>
+      <div class="hero-badge">
+        <span class="badge-number">32+</span>
+        <span class="badge-label">Produktu</span>
+      </div>
+      <div class="hero-float-card">
+        <div class="float-card-icon">⭐</div>
+        <div class="float-card-info">
+          <span class="float-card-num">4.8/5</span>
+          <span class="float-card-label">Batez besteko balorazioa</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Behera joan</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Dohaineko bidalketa +99€ · </span>
+      <span>2 urteko bermea · </span>
+      <span>Itzulketa erraza 30 egunetan · </span>
+      <span>Ordainketa segurua · </span>
+      <span>Laguntza 24/7 · </span>
+      <span>5.000+ bezero pozik · </span>
+      <span>Dohaineko bidalketa +99€ · </span>
+      <span>2 urteko bermea · </span>
+      <span>Itzulketa erraza 30 egunetan · </span>
+      <span>Ordainketa segurua · </span>
+      <span>Laguntza 24/7 · </span>
+      <span>5.000+ bezero pozik · </span>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item reveal">
+          <div class="trust-icon">🚀</div>
+          <div class="trust-text">
+            <strong>Bidalketa azkarra</strong>
+            <span>24/48 ordutan etxean</span>
+          </div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="trust-icon">🛡️</div>
+          <div class="trust-text">
+            <strong>2 urteko bermea</strong>
+            <span>Produktu guztietan</span>
+          </div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="trust-icon">↩️</div>
+          <div class="trust-text">
+            <strong>30 eguneko itzulketa</strong>
+            <span>Inolako arazorik gabe</span>
+          </div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="trust-icon">💳</div>
+          <div class="trust-text">
+            <strong>Ordainketa zatitua</strong>
+            <span>3 edo 6 hilabetetan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORIAK -->
+  <section class="kategoriak-section" id="kategoriak">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Aurkitu zure produktua</p>
+        <h2 class="section-title">Kategoriak</h2>
+      </div>
+      <div class="kategoriak-grid" id="kategoriak-grid"></div>
+    </div>
+  </section>
+
+  <!-- PRODUKTUAK -->
+  <section class="produktuak-section" id="produktuak">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Gure katalogoa</p>
+        <h2 class="section-title">Produktu Guztiak</h2>
+      </div>
+      <div class="filters-bar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-filter="all">Guztiak</button>
+        </div>
+        <div class="filters-right">
+          <div class="view-toggle">
+            <button class="view-btn active" id="view-grid" title="Koadrikulan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button class="view-btn" id="view-list" title="Zerrendan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="2" rx="1"/><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="3" y="18" width="18" height="2" rx="1"/></svg>
+            </button>
+          </div>
+          <div class="sort-select-wrap">
+            <select class="sort-select" id="sort-select">
+              <option value="default">Ordenatu: Aipagarriak</option>
+              <option value="price-asc">Prezioa: Txikitik handira</option>
+              <option value="price-desc">Prezioa: Handitik txikira</option>
+              <option value="rating">Balorazioa</option>
+              <option value="name-asc">Izena: A-Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <!-- PRICE RANGE -->
+      <div class="price-filter reveal">
+        <label>Prezioa: <span id="price-range-label">0€ — 4000€</span></label>
+        <input type="range" class="price-range" id="price-max" min="0" max="4000" value="4000" step="50" />
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+      <div class="load-more-wrap">
+        <button class="btn-ghost load-more-btn" id="load-more-btn">Gehiago ikusi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESKAINTZAK BANNER -->
+  <section class="eskaintzak-section" id="eskaintzak">
+    <div class="eskaintzak-inner">
+      <div class="eskaintzak-text">
+        <p class="section-eyebrow light">Aukera berezia</p>
+        <h2>Aste honetako<br/>eskaintzak</h2>
+        <p>Marka onenetako produktuetan %20 arte deskontua. Aldi baterako soilik.</p>
+        <a href="#produktuak" class="btn-primary">Eskaintzak Ikusi</a>
+      </div>
+      <div class="eskaintzak-countdown">
+        <p class="countdown-label">Eskaintza amaitu arte</p>
+        <div class="countdown-boxes">
+          <div class="countdown-box"><span id="cd-hours">00</span><label>Ordu</label></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-box"><span id="cd-mins">00</span><label>Min</label></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-box"><span id="cd-secs">00</span><label>Seg</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="reviews-section" id="reviews-section" style="display:none">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Bezeroek diote</p>
+        <h2 class="section-title">Iritziak</h2>
+      </div>
+      <div class="reviews-summary" id="reviews-summary"></div>
+      <div class="reviews-filters">
+        <button class="review-filter-btn active" data-stars="all">Guztiak</button>
+        <button class="review-filter-btn" data-stars="5">⭐⭐⭐⭐⭐</button>
+        <button class="review-filter-btn" data-stars="4">⭐⭐⭐⭐</button>
+        <button class="review-filter-btn" data-stars="3">⭐⭐⭐</button>
+        <button class="review-filter-btn" data-stars="2">⭐⭐</button>
+        <button class="review-filter-btn" data-stars="1">⭐</button>
+      </div>
+      <div class="reviews-grid" id="reviews-grid"></div>
+      <div class="write-review-section">
+        <h3>Zure iritzia idatzi</h3>
+        <div class="review-form" id="review-form">
+          <div class="form-row">
+            <input type="text" class="form-input" id="review-name" placeholder="Zure izena" />
+            <input type="text" class="form-input" id="review-product" placeholder="Produktua" />
+          </div>
+          <div class="star-picker" id="star-picker">
+            <span>Balorazioa:</span>
+            <div class="star-pick-row">
+              <button class="star-pick" data-val="1">★</button>
+              <button class="star-pick" data-val="2">★</button>
+              <button class="star-pick" data-val="3">★</button>
+              <button class="star-pick" data-val="4">★</button>
+              <button class="star-pick" data-val="5">★</button>
+            </div>
+          </div>
+          <textarea class="form-textarea" id="review-text" placeholder="Idatzi zure esperientzia..."></textarea>
+          <button class="btn-primary" id="submit-review">Iritzia Bidali →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE PANEL -->
+  <div class="compare-panel" id="compare-panel">
+    <div class="compare-header">
+      <h3>Konparatu produktuak</h3>
+      <button class="compare-close" id="compare-close">✕</button>
+    </div>
+    <div class="compare-slots" id="compare-slots"></div>
+    <div class="compare-table-wrap" id="compare-table-wrap"></div>
+    <button class="btn-primary compare-clear" id="compare-clear">Garbitu</button>
+  </div>
+  <div class="compare-fab" id="compare-fab" style="display:none">
+    <button class="btn-primary" id="compare-fab-btn">
+      Konparatu (<span id="compare-count">0</span>)
+    </button>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="product-modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">TEKNO<span class="logo-dot">.</span></a>
+          <p>Teknologia onena Euskal Herrian. Kalitate, konfiantza eta zerbitzu bikaina.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+            <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+            <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Denda</h4>
+            <a href="#">Produktuak</a>
+            <a href="#">Eskaintzak</a>
+            <a href="#">Berriak</a>
+            <a href="#" id="footer-reviews">Iritziak</a>
+          </div>
+          <div class="footer-col">
+            <h4>Laguntza</h4>
+            <a href="#">Bidalketa</a>
+            <a href="#">Itzulketak</a>
+            <a href="#">Bermea</a>
+            <a href="#">FAQs</a>
+          </div>
+          <div class="footer-col">
+            <h4>Konpainia</h4>
+            <a href="#">Guri buruz</a>
+            <a href="#">Kontaktua</a>
+            <a href="#">Pribatutasuna</a>
+            <a href="#">Cookieak</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-newsletter">
+        <p>Berrikuntzak jaso posta elektronikoz</p>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="zure@emaila.com" />
+          <button class="btn-primary newsletter-btn">Harpidetu</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 TEKNO. Eskubide guztiak gordeta.</p>
+        <p>Donostia, Euskal Herria 🏴</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
